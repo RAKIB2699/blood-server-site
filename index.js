@@ -26,26 +26,35 @@ const client = new MongoClient(uri, {
 
 async function run() {
   try {
-   
+
     await client.connect();
-    
+
     const foodCollection = client.db('foodDB').collection('foods')
 
-    app.get('/foods',async(req,res)=>{
+    app.get('/foods', async (req, res) => {
       const result = await foodCollection.find().toArray();
       res.send(result)
     })
 
-    app.post('/foods',async(req,res)=>{
+    app.get('/foods', async (req, res) => {
+      const result = await foodCollection
+        .find({ status: "available" })
+        .sort({ expireDate: 1 }) // Sort by expiration date (earliest first)
+        .toArray();
+      res.send(result);
+    });
+
+
+    app.post('/foods', async (req, res) => {
       const newUser = req.body;
       const result = await foodCollection.insertOne(newUser);
       res.send(result)
     })
-    
+
     await client.db("admin").command({ ping: 1 });
     console.log("Pinged your deployment. You successfully connected to MongoDB!");
   } finally {
-    
+
     // await client.close();
   }
 }
