@@ -42,9 +42,32 @@ async function run() {
       res.send(food);
     });
 
+    app.get('/myFoods', async (req, res) => {
+      const userEmail = req.query.email;
+      const result = await foodCollection.find({ donorEmail: userEmail }).toArray();
+      res.send(result);
+    });
+
     app.post('/foods', async (req, res) => {
       const newFood = req.body;
       const result = await foodCollection.insertOne(newFood);
+      res.send(result);
+    });
+
+    app.delete('/foods/:id', async (req, res) => {
+      const id = req.params.id;
+      const result = await foodCollection.deleteOne({ _id: new ObjectId(id) });
+      res.send(result);
+    });
+
+    // PATCH (update) a food
+    app.patch('/foods/:id', async (req, res) => {
+      const id = req.params.id;
+      const updatedData = req.body;
+      const result = await foodCollection.updateOne(
+        { _id: new ObjectId(id) },
+        { $set: updatedData }
+      );
       res.send(result);
     });
 
