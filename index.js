@@ -1,7 +1,7 @@
 require('dotenv').config();
 const express = require('express');
 const cors = require('cors');
-const { MongoClient, ServerApiVersion } = require('mongodb');
+const { MongoClient, ServerApiVersion, ObjectId } = require('mongodb');
 
 
 const app = express();
@@ -32,24 +32,30 @@ async function run() {
     const foodCollection = client.db('foodDB').collection('foods')
 
     app.get('/foods', async (req, res) => {
-      const result = await foodCollection.find().toArray();
-      res.send(result)
-    })
-
-    app.get('/foods', async (req, res) => {
-      const result = await foodCollection
-        .find({ status: "available" })
-        .sort({ expireDate: 1 }) // Sort by expiration date (earliest first)
-        .toArray();
+      const result = await foodCollection.find({ status: "available" }).toArray();
       res.send(result);
     });
 
+    app.get('/foods/:id', async (req, res) => {
+      const id = req.params.id;
+      const food = await foodCollection.findOne({ _id: new ObjectId(id) });
+      res.send(food);
+    });
 
     app.post('/foods', async (req, res) => {
-      const newUser = req.body;
-      const result = await foodCollection.insertOne(newUser);
-      res.send(result)
-    })
+      const newFood = req.body;
+      const result = await foodCollection.insertOne(newFood);
+      res.send(result);
+    });
+
+    app.patch('/foods/:id', async (req, res) => {
+      const id = req.params.id;
+      const updateDoc = {
+        $set: { status: "requested" },
+      };
+      const result = await foodCollection.updateOne({ _id: new ObjectId(id) }, updateDoc);
+      res.send(result);
+    });
 
     await client.db("admin").command({ ping: 1 });
     console.log("Pinged your deployment. You successfully connected to MongoDB!");
