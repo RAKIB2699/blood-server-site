@@ -43,13 +43,13 @@ async function run() {
       if(!token){
         return res.status(401).send({message: 'unauthorized access'})
       }
-
+      
       try{
-        const decoded = await Admin.auth.verifyIdToken(token);
+        const decoded = await admin.auth().verifyIdToken(token);
         req.decoded = decoded;
         next();
       }catch(err){
-        return res.status(403).send({message: 'forbidden access'})
+        // return res.status(403).send({message: 'forbidden access'})
       }
     }
 
@@ -70,7 +70,7 @@ async function run() {
 
 
     // 🔸 Get only logged-in user's foods
-    app.get('/myFoods', async (req, res) => {
+    app.get('/myFoods',verifyToken, async (req, res) => {
       const userEmail = req.query.email;
       const result = await foodCollection.find({ donorEmail: userEmail }).toArray();
       res.send(result);
