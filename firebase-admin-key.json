@@ -1,0 +1,13 @@
+{
+  "type": "service_account",
+  "project_id": "foody-hub-8a358",
+  "private_key_id": "afc2a9e12adc2994e78a464b93a1701661d97083",
+  "private_key": "-----BEGIN PRIVATE KEY-----\nMIIEvgIBADANBgkqhkiG9w0BAQEFAASCBKgwggSkAgEAAoIBAQC6r21yC5YYHRQT\ne9VK1H+4dvJMErBZd+qXavER7dKasjs+lAToWF7mMQhEbSFpbcKAc+wIm0OPxjGq\n7+c72L8R9ConGysS92k/KauNNH8PuFkhvMvy6JHLxlE4nIJAIMp/xp5Huiy7i1uB\naAJdpNBJyuTvV6kC/Gzp+JXzOXjYACvfRtXFKsKHwzcZeo/gTKCWzUK6Jpmq8esA\nfmV6TyAMk8/9YFjW1YZJLKCkvH0YYKom/ucA4kywTCUofpdBCyZOpiHWQyMQX5bn\nukz5fiLtpp1VP0tBPa/dC8XVIAw4MlkV9jcGn9iLanyOx0aGP/BMInr9r6plvr+m\nEgYljbnTAgMBAAECggEAFwX8nvSL2cR4TeDXUMe9SrAsuLITWq1d2re/LGFiuF5j\nzRdvNYJ0jbodVWcKGFkHhFUHlpYjcm9Uf8rffzN/eQTeT/1bRhcKPVZzyFHhm7w2\nDeGdW4NQO8vlB3DR5XvFzZVevuTYkHai3eZIaGkjoP4rVtM+TlZ4TjCwuZLscuL4\njnD+LLY2yXZqcBoXE3/ZkAhn71OwBWoWnTzT1o3NfDXYxkZNgO5GD2at+KZo2Yoj\nyvJc3OvzHWhHC6D8skxz0Ls2k6jnPLSnAuKGPSXhzfsBdvsX22dzy/X195lla+7U\n7Qd4R096aRIjVBbj6UJLWJFRJlsfqYx9pJFnt1kg0QKBgQDjvTZ0WGaX/aYF2yiO\nR8xgNzhqF5xFd5kkBM9sCLrU3Y0YCoTZzhz60ZhGsnyVaUEtRZc5ViNlYIn8+WzL\ntyrzlPz/GuJC7vhoh3LWd1K2A+hUbwm49KAIZzOIpfJV8qxZ0SlTpNRllnVHd8se\nawO5un1+asf/OAevh3gz3nGVIwKBgQDR2gV3JXULz40tPHdwQnZuRZQeZ2sKWdOS\n8wXN9btgnD3IfoC6NVcBxwZI1QzxTG3aYKXX6QWAmW8gcVREZSVSWGQP5/mjsbnr\nxAyUBcjT50NQjH4bzy3znyeJGnv9+Dt9catB1sWtcLA1y5Rg/K4DIsA4BO+uc4jA\nHFm8t01LkQKBgDhf2z37sBHJwTJL6QMndMkQgk+I3q83htoqsqnck1skKMwdtnsw\nEW5pOdeuUTavImoxgti3oPV0a1QK7kqTYfeAFwyTPBUzkJxXgy7hxMC3wOg9wFtf\nesn5ugEGizGJa+6j3yYMdGNdVlTFq6sw9HAiYPRNPIrJ9OUXlMLKOrWfAoGBAKLW\nEMOhdy+RADWH5A5iJE/xAbyN90ty5G/00B4/fgS7eF2pe+4CEd+5NjEx0Pc0nVGF\nCWt+z9w4Mzjzd7YS3mEFYa/OC7Jv6Jr/59q8mleD7oIEYp7lpvySFTWYLXqnMlJm\n78MJCx9IgBNeQ2b263hXcNyHSA0QbZ7U4PVFL19hAoGBAMexOzxpdsE5SIs5emqP\no8po7DXjZvDaLD2ViJAe/MqmzxbNMx+S5alYGnrbZPfH/JY4+CHXO/8SxWNCzrxp\nX/STVTl+CbRWRnjFXYEKrFa+LVVVhF/0mMSX5XUvmuzQOR7eNdkdtoq2uUQiw/NI\nJWWUaIVM3Strp9NRd67cne0q\n-----END PRIVATE KEY-----\n",
+  "client_email": "firebase-adminsdk-fbsvc@foody-hub-8a358.iam.gserviceaccount.com",
+  "client_id": "117702850573406878172",
+  "auth_uri": "https://accounts.google.com/o/oauth2/auth",
+  "token_uri": "https://oauth2.googleapis.com/token",
+  "auth_provider_x509_cert_url": "https://www.googleapis.com/oauth2/v1/certs",
+  "client_x509_cert_url": "https://www.googleapis.com/robot/v1/metadata/x509/firebase-adminsdk-fbsvc%40foody-hub-8a358.iam.gserviceaccount.com",
+  "universe_domain": "googleapis.com"
+}
