@@ -183,15 +183,14 @@ async function run() {
     await client.db('admin').command({ ping: 1 });
     console.log('Connected to MongoDB successfully');
   } finally {
-    // Keep connection alive during development
-    // await client.close();
+    
   }
 }
 run().catch(console.dir);
 
 
 app.get('/', (req, res) => {
-  res.send('🚀 FoodyHub API is running...');
+  res.send('FoodyHub API is running...');
 });
 
 app.listen(port, () => {
