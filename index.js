@@ -60,23 +60,23 @@ async function run() {
     const requestCollection = client.db('foodDB').collection('requests');
     
 
-    // 🔸 Get all available foods
+    //  Get all available foods
     app.get('/foods', async (req, res) => {
       const result = await foodCollection.find({ status: 'available' }).toArray();
       res.send(result);
     });
 
-    // 🔸 Get single food details (with ObjectId validation)
+    //  Get single food details (with ObjectId validation)
 
 
-    // 🔸 Get only logged-in user's foods
+    //  Get only logged-in user's foods
     app.get('/myFoods',verifyToken, async (req, res) => {
       const userEmail = req.query.email;
       const result = await foodCollection.find({ donorEmail: userEmail }).toArray();
       res.send(result);
     });
 
-    // 🔸 Featured foods (sorted by quantity)
+    //  Featured foods (sorted by quantity)
     app.get('/foods/featured', async (req, res) => {
       try {
         const featuredFoods = await foodCollection
@@ -92,7 +92,7 @@ async function run() {
       }
     });
 
-    // 🔸 Get single food details (with ObjectId validation)
+    //  Get single food details (with ObjectId validation)
     app.get('/foods/:id', async (req, res) => {
       const id = req.params.id;
       if (!ObjectId.isValid(id)) {
@@ -122,14 +122,14 @@ async function run() {
       res.send(result)
     });
 
-    // 🔸 Add new food
+    //  Add new food
     app.post('/foods', async (req, res) => {
       const newFood = req.body;
       const result = await foodCollection.insertOne(newFood);
       res.send(result);
     });
 
-    // 🔸 Delete food (with ObjectId validation)
+    //  Delete food (with ObjectId validation)
     app.delete('/foods/:id', async (req, res) => {
       const id = req.params.id;
       if (!ObjectId.isValid(id)) {
@@ -139,7 +139,7 @@ async function run() {
       res.send(result);
     });
 
-    // 🔸 Update full food info (with ObjectId validation)
+    //  Update full food info (with ObjectId validation)
     app.patch('/foods/update/:id', async (req, res) => {
       const id = req.params.id;
       if (!ObjectId.isValid(id)) {
@@ -164,7 +164,7 @@ async function run() {
       }
     });
 
-    // 🔸 Change status to "requested" (with ObjectId validation)
+    //  Change status to "requested" (with ObjectId validation)
     app.patch('/foods/:id', async (req, res) => {
       const id = req.params.id;
       if (!ObjectId.isValid(id)) {
@@ -179,9 +179,9 @@ async function run() {
       res.send(result);
     });
 
-    // ✅ DB ping
+    //  DB ping
     await client.db('admin').command({ ping: 1 });
-    console.log('✅ Connected to MongoDB successfully');
+    console.log('Connected to MongoDB successfully');
   } finally {
     // Keep connection alive during development
     // await client.close();
@@ -189,7 +189,7 @@ async function run() {
 }
 run().catch(console.dir);
 
-// Root
+
 app.get('/', (req, res) => {
   res.send('🚀 FoodyHub API is running...');
 });
